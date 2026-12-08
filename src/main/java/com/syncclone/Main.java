@@ -3,10 +3,8 @@ package com.syncclone;
 import com.syncclone.core.SyncOperationBuilder;
 import com.syncclone.core.SynccloneInitializer;
 import com.syncclone.files.FileTreeService;
-import com.syncclone.json.JsonCodec;
 import com.syncclone.model.ProjectManifest;
 import com.syncclone.records.PendingOperation;
-import org.tinylog.Logger;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -18,6 +16,5 @@ public class Main {
 
     public static void main(String[] args) {
         ProjectManifest projectManifest = SynccloneInitializer.initializeConfigStructure(sourcePath, configManifestPath);
-        Logger.info("initialized Syncclone config directory");
     }
 }

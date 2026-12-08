@@ -30,6 +30,7 @@ public class FileTreeService {
                     try {
                         Files.delete(path);
                     } catch (IOException e) {
+                        Logger.error(e, "Failed to delete path {}", path);
                         throw new DeletePathException("IOException on attempted deletion of :" + path, e);
                     }
                 });
@@ -41,6 +42,7 @@ public class FileTreeService {
                     .map(path -> indexEntryFromPath(inputPath, path))
                     .collect(Collectors.toList());
         }catch (IOException | UncheckedIOException e){
+            Logger.error(e, "Failed to recursively read path {}", inputPath);
             throw new ReadDirectoryException("Exception while trying to recursively read Path content.", e);
         }
     }
@@ -51,6 +53,7 @@ public class FileTreeService {
         try {
             attributes = Files.readAttributes(filePath, BasicFileAttributes.class);
         } catch (IOException e) {
+            Logger.error(e, "Failed to read attributes for path {}", filePath);
             throw new RuntimeException(e);
         }
         String relativePath = syncPath.relativize(filePath)
@@ -75,7 +78,7 @@ public class FileTreeService {
             try {
                 return MoreFiles.asByteSource(path).hash(Hashing.sha256()).toString();
             } catch (IOException e) {
-                Logger.error("Couldnt hash this path:", path.toString());
+                Logger.error(e, "Failed to hash path {}", path);
                 return "";
             }
         }
@@ -90,6 +93,7 @@ public class FileTreeService {
                     .sorted()
                     .collect(Collectors.toList());
         } catch (IOException e) {
+            Logger.error(e, "Failed to list directory contents for path {}", inputPath);
             return List.of();
         }
     }

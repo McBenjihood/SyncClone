@@ -5,6 +5,7 @@ import com.syncclone.json.JsonCodec;
 import com.syncclone.json.ObjectMapperFactory;
 import com.syncclone.model.ProjectManifest;
 import com.syncclone.records.IndexEntry;
+import org.tinylog.Logger;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
@@ -19,12 +20,15 @@ public class SynccloneInitializer {
 
     public static ProjectManifest initializeConfigStructure(Path syncPath, Path configManifestPath){
         if (Files.exists(configManifestPath) && Files.isRegularFile(configManifestPath)){
-            return JsonCodec.readProjectManifest(configManifestPath);
+            ProjectManifest projectManifest = JsonCodec.readProjectManifest(configManifestPath);
+            Logger.info("Read Syncclone manifest from {}", configManifestPath);
+            return projectManifest;
         }else {
             Path configPath = configManifestPath.getParent();
             try {
                 Files.createDirectories(configPath);
             } catch (IOException e) {
+                Logger.error(e, "Failed to create config directory {}", configPath);
                 throw new RuntimeException(e);
             }
 
@@ -36,6 +40,7 @@ public class SynccloneInitializer {
             projectManifest.setFileIndex(indexEntryList);
 
             if (JsonCodec.writeProjectManifest(configManifestPath, projectManifest)){
+                Logger.info("Initialized Syncclone manifest at {}", configManifestPath);
                 return projectManifest;
             }else {
                 return new ProjectManifest();

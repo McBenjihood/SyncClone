@@ -18,7 +18,7 @@ public class JsonCodec {
         try {
             objectMapper.writeValue(configManifestPath, projectManifest);
         } catch (JacksonException e) {
-            Logger.error("Jackson failed to map and write to json", e);
+            Logger.error(e, "Jackson failed to map and write manifest to {}", configManifestPath);
             return false;
         }
         return true;
