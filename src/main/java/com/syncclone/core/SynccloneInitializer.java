@@ -15,11 +15,9 @@ import java.util.List;
 public class SynccloneInitializer {
 
     private static final ObjectMapper objectMapper = ObjectMapperFactory.getInstance();
-    private static final Path configManifestPath = Path.of(System.getProperty("user.home"), ".syncclone", "manifest.json");
 
 
-
-    public static ProjectManifest initializeConfigStructure(Path syncPath){
+    public static ProjectManifest initializeConfigStructure(Path syncPath, Path configManifestPath){
         if (Files.exists(configManifestPath) && Files.isRegularFile(configManifestPath)){
             return JsonCodec.readProjectManifest(configManifestPath);
         }else {
@@ -31,15 +29,11 @@ public class SynccloneInitializer {
             }
 
             ProjectManifest projectManifest = new ProjectManifest();
-
-            //IndexEntryList
             List<IndexEntry> indexEntryList = FileTreeService.readRecursively(syncPath);
-
             Path normalizedPath = syncPath.normalize().toAbsolutePath();
 
-
             projectManifest.setSyncPath(normalizedPath);
-            projectManifest.setFileIndexNew(indexEntryList);
+            projectManifest.setFileIndex(indexEntryList);
 
             if (JsonCodec.writeProjectManifest(configManifestPath, projectManifest)){
                 return projectManifest;

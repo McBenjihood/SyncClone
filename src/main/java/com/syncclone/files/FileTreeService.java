@@ -5,6 +5,7 @@ import com.google.common.io.MoreFiles;
 import com.syncclone.exceptions.DeletePathException;
 import com.syncclone.exceptions.ReadDirectoryException;
 import com.syncclone.records.IndexEntry;
+import org.tinylog.Logger;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -74,6 +75,7 @@ public class FileTreeService {
             try {
                 return MoreFiles.asByteSource(path).hash(Hashing.sha256()).toString();
             } catch (IOException e) {
+                Logger.error("Couldnt hash this path:", path.toString());
                 return "";
             }
         }

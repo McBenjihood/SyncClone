@@ -33,11 +33,11 @@ public class ProjectManifest {
     public List<IndexEntry> getFileIndexOld() {
         return fileIndexOld;
     }
-
     public List<IndexEntry> getFileIndexNew() {
         return fileIndexNew;
     }
-    public void setFileIndexNew(List<IndexEntry> fileIndexNew) {
+
+    public void setFileIndex(List<IndexEntry> fileIndexNew) {
         if (fileIndexOld.isEmpty()){
             this.fileIndexOld = fileIndexNew;
         }else {

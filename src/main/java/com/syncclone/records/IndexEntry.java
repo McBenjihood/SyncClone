@@ -2,8 +2,8 @@ package com.syncclone.records;
 
 public record IndexEntry(
         String relativePath,
-        long size,
-        long lastModifiedEpoch,
+        long size, //Size in Bytes
+        long lastModifiedEpoch, // UnixTimestamp in ms
         String sha256Hash,
         boolean isDirectory
 ) {
