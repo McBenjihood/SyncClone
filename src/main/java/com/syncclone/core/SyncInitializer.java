@@ -2,21 +2,16 @@ package com.syncclone.core;
 
 import com.syncclone.files.FileTreeService;
 import com.syncclone.json.JsonCodec;
-import com.syncclone.json.ObjectMapperFactory;
 import com.syncclone.model.ProjectManifest;
 import com.syncclone.records.IndexEntry;
 import org.tinylog.Logger;
-import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
-public class SynccloneInitializer {
-
-    private static final ObjectMapper objectMapper = ObjectMapperFactory.getInstance();
-
+public class SyncInitializer {
 
     public static ProjectManifest initializeConfigStructure(Path syncPath, Path configManifestPath){
         if (Files.exists(configManifestPath) && Files.isRegularFile(configManifestPath)){

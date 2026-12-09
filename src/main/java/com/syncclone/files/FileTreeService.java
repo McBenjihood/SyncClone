@@ -39,6 +39,7 @@ public class FileTreeService {
     public static List<IndexEntry> readRecursively(Path inputPath){
         try (Stream<Path> stream = Files.walk(inputPath)){
             return stream
+                    .sorted(Comparator.reverseOrder())
                     .map(path -> indexEntryFromPath(inputPath, path))
                     .collect(Collectors.toList());
         }catch (IOException | UncheckedIOException e){
@@ -46,7 +47,6 @@ public class FileTreeService {
             throw new ReadDirectoryException("Exception while trying to recursively read Path content.", e);
         }
     }
-
 
     public static IndexEntry indexEntryFromPath(Path syncPath, Path filePath) {
         BasicFileAttributes attributes = null;
@@ -71,7 +71,6 @@ public class FileTreeService {
     public static Path pathFromIndexEntry(IndexEntry indexEntry){
         return Path.of(indexEntry.relativePath());
     }
-
 
     private static String getSHA256(Path path) {
         if (Files.isRegularFile(path)){
